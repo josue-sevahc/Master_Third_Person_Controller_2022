@@ -6,6 +6,13 @@ namespace MasterController.FSM.PlayerFSM
 {
     public class EscapeState : PlayerBaseState
     {
+        private enum EscapeTransition
+        {
+            None,
+            Fall,
+            Move
+        }
+
         public EscapeState(PlayerStateMachine stateMachine) : base(stateMachine)
         {
         }
@@ -13,7 +20,6 @@ namespace MasterController.FSM.PlayerFSM
         public override void EnterState()
         {
             stateMachine.Input.JumpEvent += OnJumpPressed;
-            Debug.Log("Escape State");
             ChangeAnimatorState("EscapeIdle", 0.15f);
         }
 
@@ -28,8 +34,6 @@ namespace MasterController.FSM.PlayerFSM
             //METÓDO DE ENTRADA
             GetMoveInput();
             AdvancedPlayerInput();
-            
-            Debug.Log("Enter Jump State: UpdateState");
         }
 
         public override void UpdatePhysics(float deltaTime)
@@ -45,55 +49,63 @@ namespace MasterController.FSM.PlayerFSM
             PlayerFallGravity();
             SetJumpBufferTimeCounter();
 
-            if (stateMachine.Input.Mouse2IsPressed)
-            {
-                _jumpIsPressed = true;
-                JumpCounter();
-                PlayerJump();
-            }
-            else
-            {
-                _jumpIsPressed = false;
-            }
+            _jumpIsPressed = stateMachine.Input.Mouse2IsPressed;
 
             if (_jumpIsPressed)
             {
-                StartScape();
+                JumpCounter();
+                float jumpInput = PlayerJump(out EscapeTransition transition);
+                if (transition == EscapeTransition.Fall)
+                {
+                    stateMachine.SwitchState(new FallState(stateMachine));
+                    return;
+                }
+
+                if (transition == EscapeTransition.Move)
+                {
+                    ChangeAnimatorState("Andando", 0.15f);
+                    stateMachine.SwitchState(new MoveState(stateMachine));
+                    return;
+                }
+
+                StartScape(jumpInput);
             }
             else
             {
                 ChangeAnimatorState("Andando", 0.15f);
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
         }
 
         public override void ExitState()
         {
-
+            stateMachine.Input.JumpEvent -= OnJumpPressed;
         }
 
-        public void StartScape()
+        public void StartScape(float jumpInput)
         {
             Vector3 EscapeDirection;
             if (!stateMachine._aimMode)
             {
                 ChangeAnimatorState("JumpUp", 0.15f);
-                EscapeDirection = new Vector3(LookForward().normalized.x * PlayerMovementVelocity() / 20, PlayerJump(), LookForward().normalized.z * PlayerMovementVelocity() / 20);
+                EscapeDirection = new Vector3(LookForward().normalized.x * PlayerMovementVelocity() / 20, jumpInput, LookForward().normalized.z * PlayerMovementVelocity() / 20);
                 stateMachine.PlayerRigidbody.AddForce(EscapeDirection, ForceMode.Impulse);
             }
             else
             {
                 PlayerAimMove();
                 EscapeDirection = stateMachine._playerForce;
-                EscapeDirection = new Vector3(EscapeDirection.normalized.x * 70000, PlayerJump(), EscapeDirection.normalized.z * 70000);
+                EscapeDirection = new Vector3(EscapeDirection.normalized.x * 70000, jumpInput, EscapeDirection.normalized.z * 70000);
                 stateMachine.PlayerRigidbody.AddForce(EscapeDirection, ForceMode.Impulse);
             }
             // * PlayerMovementVelocity() stateMachine._jumpForce = jumpDirection;
             //Vector3 jumpDirection = new Vector3(LookForward().x * PlayerMovementVelocity() / 10, PlayerJump(), LookForward().z * PlayerMovementVelocity() / 10);// * PlayerMovementVelocity() stateMachine._jumpForce = jumpDirection;
 
         }
-        public float PlayerJump()
+        private float PlayerJump(out EscapeTransition transition)
         {
+            transition = EscapeTransition.None;
             SetJumpTimeCounter();
 
             float calculateJumpInput = stateMachine.Input.MoveInput.y;
@@ -123,21 +135,21 @@ namespace MasterController.FSM.PlayerFSM
             {
                 //Debug.Log("Acabou Pulo");
                 calculateJumpInput = 0.0f;
-                stateMachine.SwitchState(new FallState(stateMachine));
+                transition = EscapeTransition.Fall;
             }
             else if (!_jumpIsPressed && stateMachine._jumpTimeCounter <= 0.0f)
             {
                 //Debug.Log("Desceu");
                 calculateJumpInput = 0.0f;
                 stateMachine._playerJumping = false;
-                stateMachine.SwitchState(new FallState(stateMachine));
+                transition = EscapeTransition.Fall;
             }
             else if (stateMachine._playerIsGrounded && !_jumpIsPressed)
             {
                 //Debug.Log("Caiu");
                 stateMachine._playerJumping = false;
                 calculateJumpInput = 0.0f;
-                stateMachine.SwitchState(new MoveState(stateMachine));
+                transition = EscapeTransition.Move;
             }
 
             /*

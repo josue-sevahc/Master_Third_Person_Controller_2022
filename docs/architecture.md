@@ -28,4 +28,5 @@ InputReader -> PlayerStateMachine -> StateMachineManager -> BaseState atual
 1. Apenas uma transição é aceita por tick.
 2. Após uma transição, o estado anterior não continua sua lógica.
 3. Efeitos físicos usam o intervalo de física.
-4. A cena de regressão é descartável; a cena original permanece intacta.
+4. `Assets/Scenes/UpgradeSystem.unity` é o baseline manual de regressão; a
+   cena original `Weapons 1` permanece intacta.

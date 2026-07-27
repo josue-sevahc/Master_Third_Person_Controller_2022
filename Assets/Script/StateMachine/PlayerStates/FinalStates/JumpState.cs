@@ -7,6 +7,13 @@ namespace MasterController.FSM.PlayerFSM
 {
     public class JumpState : PlayerBaseState
     {
+        private enum JumpTransition
+        {
+            None,
+            Fall,
+            Move
+        }
+
         public JumpState(PlayerStateMachine stateMachine) : base(stateMachine) { }
 
         public override void EnterState()
@@ -37,20 +44,27 @@ namespace MasterController.FSM.PlayerFSM
 
             SetJumpBufferTimeCounter();
 
-            if (stateMachine.Input.JumpIsPressed)
-            {
-                _jumpIsPressed = true;
+            _jumpIsPressed = stateMachine.Input.JumpIsPressed;
+            if (_jumpIsPressed)
                 JumpCounter();
-                PlayerJump();
-            }
-            else
+
+            float jumpInput = PlayerJump(out JumpTransition transition);
+            if (transition == JumpTransition.Fall)
             {
-                _jumpIsPressed = false;
+                stateMachine.SwitchState(new FallState(stateMachine));
+                return;
+            }
+
+            if (transition == JumpTransition.Move)
+            {
+                ChangeAnimatorState("Andando", 0.15f);
+                stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
 
             if (stateMachine._playerJumping)
             {
-                StartJump();
+                StartJump(jumpInput);
             }
             else
             {
@@ -72,28 +86,29 @@ namespace MasterController.FSM.PlayerFSM
 
         }
 
-        public void StartJump()
+        public void StartJump(float jumpInput)
         {
             Vector3 jumpDirection;
             if (!stateMachine._aimMode)
             {
                 ChangeAnimatorState("JumpUp", 0.15f);
-                jumpDirection = new Vector3(LookForward().normalized.x * PlayerMovementVelocity() / 30, PlayerJump(), LookForward().normalized.z * PlayerMovementVelocity() / 30);
+                jumpDirection = new Vector3(LookForward().normalized.x * PlayerMovementVelocity() / 30, jumpInput, LookForward().normalized.z * PlayerMovementVelocity() / 30);
                 stateMachine.PlayerRigidbody.AddForce(jumpDirection, ForceMode.Impulse);
             }
             else
             {
                 PlayerAimMove();
                 jumpDirection = stateMachine._playerForce;
-                jumpDirection = new Vector3(jumpDirection.normalized.x * 70000, PlayerJump(), jumpDirection.normalized.z * 70000);
+                jumpDirection = new Vector3(jumpDirection.normalized.x * 70000, jumpInput, jumpDirection.normalized.z * 70000);
                 stateMachine.PlayerRigidbody.AddForce(jumpDirection, ForceMode.Impulse);
             }
             // * PlayerMovementVelocity() stateMachine._jumpForce = jumpDirection;
             //Vector3 jumpDirection = new Vector3(LookForward().x * PlayerMovementVelocity() / 10, PlayerJump(), LookForward().z * PlayerMovementVelocity() / 10);// * PlayerMovementVelocity() stateMachine._jumpForce = jumpDirection;
 
         }
-        public float PlayerJump()
+        private float PlayerJump(out JumpTransition transition)
         {
+            transition = JumpTransition.None;
             SetJumpTimeCounter();
             SetCoyoteTimeCounter();
 
@@ -121,24 +136,21 @@ namespace MasterController.FSM.PlayerFSM
             }*/
             else if (_jumpIsPressed && stateMachine._jumpTimeCounter <= 0.0f && stateMachine._playerJumping)
             {
-                Debug.Log("Acabou Pulo");
                 calculateJumpInput = 0.0f;
                 stateMachine._playerFall = true;
-                stateMachine.SwitchState(new FallState(stateMachine));
+                transition = JumpTransition.Fall;
             }
             else if (!_jumpIsPressed && stateMachine._jumpTimeCounter <= 0.0f)
             {
-                Debug.Log("Desceu");
                 calculateJumpInput = 0.0f;
                 stateMachine._playerJumping = false;
-                stateMachine.SwitchState(new FallState(stateMachine));
+                transition = JumpTransition.Fall;
             }
             else if (stateMachine._playerIsGrounded && !_jumpIsPressed)
             {
-                Debug.Log("Caiu");
                 stateMachine._playerJumping = false;
                 calculateJumpInput = 0.0f;
-                stateMachine.SwitchState(new MoveState(stateMachine));
+                transition = JumpTransition.Move;
             }
 
             stateMachine._calculateJumpInput = calculateJumpInput;

@@ -13,6 +13,10 @@
 | Aim | Move | sem mira e sem disparo | 1 |
 | Aim | Fall | sem solo | 2 |
 | Aim | Jump/Escape | salto no solo | 3 |
+| Jump | Fall | tempo de salto esgotado ou queda após soltar salto | 1 |
+| Jump | Move | salto encerrado no solo | 2 |
+| Escape | Fall | tempo de escape esgotado | 1 |
+| Escape | Move | botão secundário solto ou escape encerrado no solo | 2 |
 | Fall | Jump | coyote time ativo + salto | 1 |
 | Fall | Fly | salto + mira secundária | 2 |
 | Fall | Aim | mira ativa ao tocar o solo | 3 |
@@ -26,3 +30,7 @@ atualizam dados físicos que o estado atual avalia.
 
 `SwitchState` também rejeita destino nulo e ignora chamadas feitas durante
 `ExitState`/`EnterState`; a troca em curso é a única válida naquele instante.
+
+O cálculo de força de `Jump` e `Escape` não pode chamar `SwitchState`. Ele
+informa o destino ao `UpdatePhysics`, que executa a transição vencedora e
+retorna antes de aplicar qualquer nova força.

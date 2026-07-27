@@ -14,6 +14,9 @@ Os documentos que descrevem decisões e correções ficam aqui para revisão no 
 
 ## Cena de regressão
 
-A referência manual deste ciclo é `Assets/Scenes/Tests/Weapons 1 - FSM Regression.unity`.
-A cena original `Assets/Scenes/Weapons 1.unity` não deve ser modificada por esta iniciativa.
-A cena padrão para as mudanças que se tornarem necessárias para essa iniciativa assim como seus testes é `Assets/Scenes/UpgradeSystem.unity`.
+A referência manual deste ciclo, e a única cena autorizada para alterações e
+testes desta iniciativa, é `Assets/Scenes/UpgradeSystem.unity`.
+
+A decisão anterior sobre uma cópia de `Weapons 1` foi substituída pela
+[ADR-002](adr/ADR-002-upgrade-system-regression-baseline.md). Não alterar
+`Assets/Scenes/Weapons 1.unity` no escopo deste trabalho.
