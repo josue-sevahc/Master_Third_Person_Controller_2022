@@ -1,0 +1,13 @@
+# Registro de correções
+
+| Data | Área | Correção | Impacto | Validação |
+| --- | --- | --- | --- | --- |
+| 2026-07-27 | FSM | Removida duplicação de `PlayerMove` em Move/Run | movimento aplicado uma vez por tick | inspeção de código |
+| 2026-07-27 | FSM | `SwitchState` passou a rejeitar nulo e reentrada | troca de estado atômica | inspeção de código |
+| 2026-07-27 | Física | `FixedUpdate` usa `Time.fixedDeltaTime` | passo físico coerente | inspeção de código |
+| 2026-07-27 | Ciclo 1 | Corrigidos input, inclinação e transições prioritárias | em execução | EditMode estático; PlayMode pendente |
+| 2026-07-27 | Input | callbacks centralizados em `SetCallbacks` e ciclo de vida simétrico | elimina inscrições duplicadas/lambdas por scroll | testes PlayMode pendentes |
+| 2026-07-27 | Movimento | `GetMoveInput` usa `MoveInput`; sonda de inclinação calcula a normal atual | direção e inclinação coerentes | inspeção + PlayMode pendente |
+| 2026-07-27 | Arquitetura | extraído `PlayerGroundProbe` | primeira redução de responsabilidade em `PlayerBaseState` | compilação pendente |
+| 2026-07-27 | Testes | adicionados testes EditMode para estado nulo e reentrada em `SwitchState` | contrato de transição passa a ser verificável automaticamente | execução no Unity pendente |
+| 2026-07-27 | Queda | priorizadas transições de coyote jump, voo, mira e pouso; cada uma encerra o tick | elimina avaliação do estado anterior após a troca | inspeção estática; PlayMode pendente |

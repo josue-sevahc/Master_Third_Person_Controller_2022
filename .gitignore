@@ -25,3 +25,14 @@
 # OS files.
 .DS_Store
 Thumbs.db
+
+# Reversa
+.reversa/config.user.toml
+.agents/
+.claude/
+.github/
+.reversa/
+
+.gitignore
+CLAUDE.md
+AGENTS.md

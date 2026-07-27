@@ -25,7 +25,6 @@ namespace MasterController.FSM.PlayerFSM
 
             SetCursorState();
 
-            Debug.Log("Enter Fly State: UpdateState");
         }
 
         public override void UpdatePhysics(float deltaTime)
@@ -80,6 +79,7 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState("Andando", 0.15f);
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
         }
 
@@ -104,6 +104,7 @@ namespace MasterController.FSM.PlayerFSM
                 Debug.Log("Voou Rápido");
                 stateMachine._FlyBoost = true;
                 stateMachine.SwitchState(new BoostFlyingState(stateMachine));
+                return;
             }
         }
     }

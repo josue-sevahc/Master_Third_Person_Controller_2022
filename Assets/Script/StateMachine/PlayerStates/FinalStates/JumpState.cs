@@ -21,7 +21,6 @@ namespace MasterController.FSM.PlayerFSM
             GetMoveInput();
             AdvancedPlayerInput();
 
-            Debug.Log("Enter Jump State: UpdateState");
         }
 
         public override void UpdatePhysics(float deltaTime)
@@ -57,12 +56,14 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState("Andando", 0.15f);
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
 
             if (stateMachine._aimMode && !stateMachine._playerJumping)
             {
                 ChangeAnimatorState("GirarMirando", 0.15f);
                 stateMachine.SwitchState(new AimState(stateMachine));
+                return;
             }
         }
 

@@ -21,7 +21,6 @@ namespace MasterController.FSM.PlayerFSM
             //METÓDO DE ENTRADA
             GetMoveInput();
 
-            Debug.Log("Enter Boost Fly State: UpdateState");
         }
 
         public override void UpdatePhysics(float deltaTime)
@@ -57,6 +56,7 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState("Andando", 0.15f);
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
         }
 
@@ -73,6 +73,7 @@ namespace MasterController.FSM.PlayerFSM
                 Debug.Log("Voou Normal");
                 stateMachine._FlyBoost = false;
                 stateMachine.SwitchState(new FlyState(stateMachine));
+                return;
             }
             else if (_mouse2IsPressed && stateMachine._flyTimeCounter > 0.0f && (_movePressed || _jumpIsPressed || _runIsPressed))
             { // Se Dash está Pressionado e se contador de Boost Flying for maior que zero => Aplica Impulso de Fly Boost

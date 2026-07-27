@@ -32,7 +32,6 @@ namespace MasterController.FSM.PlayerFSM
             SlideMovement();
 
             StartSlide();
-            Debug.Log("Enter Slide State: UpdateState");
         }
 
         public override void ExitState()
@@ -66,14 +65,14 @@ namespace MasterController.FSM.PlayerFSM
                 //stateMachine._slide = false;
                 stateMachine._slided = true;
                 ChangeAnimatorState("Andando", 0.15f);
-                stateMachine.SwitchState(new MoveState(stateMachine));
-
                 stateMachine.CapsuleCollider.height = 1.95f;
                 capsuleCenter.y = 0.0f;
                 //stateMachine._aproximateDistance = 0.8f;
                 stateMachine._bufferCheckDistance = 0.01f;
                 playerPosition.y = -0.52f;
                 stateMachine.PlayerModel.transform.position = new Vector3(playerPosition.x, playerPosition.y, playerPosition.z);
+                stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
         }
 

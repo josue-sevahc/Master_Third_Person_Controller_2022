@@ -39,11 +39,13 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState("GirarMirando", 0.15f);
                 stateMachine.SwitchState(new AimState(stateMachine));
+                return;
             }
             else if (!stateMachine._aimMode && stateMachine._fireMode)
             {
                 ChangeAnimatorState("GirarMirandoParado", 0.15f);
                 stateMachine.SwitchState(new AimState(stateMachine));
+                return;
             }
             else
             {
@@ -64,20 +66,21 @@ namespace MasterController.FSM.PlayerFSM
             //---------------------------------------------------------------------------------------------------------------
             if (!stateMachine._onSlope)
             {
-                stateMachine.SwitchState(new MoveState(stateMachine));
                 if (stateMachine._playerFall)
                 {
                     ChangeAnimatorState("Andando", 0.15f);
                 }
+                stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
             //---------------------------------------------------------------------------------------------------------------
             if (stateMachine.Input.JumpIsPressed && !stateMachine._playerFall)
             {
                 ChangeAnimatorState("StartJump", 30f);
                 stateMachine.SwitchState(new JumpState(stateMachine));
+                return;
             }
 
-            Debug.Log("Enter SlopeState: UpdateState");
         }
 
 

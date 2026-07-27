@@ -30,6 +30,7 @@ namespace MasterController.FSM.PlayerFSM
                 }
 
                 stateMachine.SwitchState(new JumpState(stateMachine));
+                return;
             }
         }
 

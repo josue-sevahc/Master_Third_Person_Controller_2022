@@ -240,23 +240,12 @@ namespace MasterController.FSM.PlayerFSM
         /// <summary>
         /// MET�DO QUE PEGA OS VALORES DE ENTRADA DO JOGADOR PARA MOVIMENTAR O PLAYER
         /// </summary>
-        /// <returns>Vector3(stateMachine.Input.LookInput.normalized.x, y: 0.0f, z: stateMachine.Input.LookInput.normalized.y);</returns>
+        /// <returns>Vector3(stateMachine.Input.MoveInput.normalized.x, y: 0.0f, z: stateMachine.Input.MoveInput.normalized.y);</returns>
         protected Vector3 GetMoveInput()
         {
-            float moveDirectionY;
-            PlayerMovementVelocity();
-            if (stateMachine.Input.MoveInput.x != 0.0f || stateMachine.Input.MoveInput.y != 0.0f)
-            {
-                moveDirectionY = PlayerSlope().y;
-                _movePressed = true;
-                return new Vector3(stateMachine.Input.LookInput.normalized.x, y: moveDirectionY, z: stateMachine.Input.LookInput.normalized.y);
-            }
-            else
-            {
-                moveDirectionY = PlayerFallGravity();
-                _movePressed = false;
-                return new Vector3(stateMachine.Input.LookInput.normalized.x, y: moveDirectionY, z: stateMachine.Input.LookInput.normalized.y);
-            }
+            Vector2 moveInput = stateMachine.Input.MoveInput;
+            _movePressed = moveInput != Vector2.zero;
+            return new Vector3(moveInput.normalized.x, 0.0f, moveInput.normalized.y);
         }
 
         //-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------//
@@ -376,15 +365,14 @@ namespace MasterController.FSM.PlayerFSM
 
         protected bool OnSlope()
         {
-            float angle = Vector3.Angle(Vector3.up, stateMachine._slopeHit.normal);
+            bool onSlope = PlayerGroundProbe.TryGetSlope(
+                stateMachine.PlayerRigidbody,
+                stateMachine.CapsuleCollider,
+                0.8f,
+                out stateMachine._slopeHit,
+                out stateMachine._angle);
 
-            if (Physics.Raycast(stateMachine.PlayerRigidbody.transform.position, Vector3.down, out stateMachine._slopeHit, stateMachine.CapsuleCollider.height / 2 + 0.8f))
-            {
-                stateMachine._angle = angle;
-                //return angle < stateMachine._maxSlopeAngle && angle != 0;
-                return angle != 0;
-            }
-            return false;
+            return onSlope;
         }
 
         protected Vector3 GetSlopeMoveDirection()
@@ -402,8 +390,11 @@ namespace MasterController.FSM.PlayerFSM
         /// MET�DO QUE DETERMINA A VELOCIDADE DAS ANIMA��ES DO PLAYER E RETORNA O VALOR PARA SER UTILIZADA NO CALCULO DE MOVIMENTO DO PLAYERMOVE()
         /// </summary>
         /// <returns>float(currentVelocity);</returns>
-        protected float PlayerMovementVelocity()
+        protected float PlayerMovementVelocity(float deltaTime = -1.0f)
         {
+            if (deltaTime < 0.0f)
+                deltaTime = Time.deltaTime;
+
             float currentVelocityAnimatorZ = stateMachine.Animator.GetFloat("EixoZ");
 
             float stopVelocity = 0.0f;
@@ -426,13 +417,13 @@ namespace MasterController.FSM.PlayerFSM
                     { // Dash
                         _mouse2IsPressed = true;
                         stateMachine._turnSpeed = 8f;
-                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, boostVelocity, Time.deltaTime * 1.5f);
+                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, boostVelocity, deltaTime * 1.5f);
                     }
                     else// if (!stateMachine.Input.DashIsPressed)
                     {
                         _mouse2IsPressed = false;
                         stateMachine._turnSpeed = 5f;
-                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, dashVelocity, Time.deltaTime * 1.5f);
+                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, dashVelocity, deltaTime * 1.5f);
                     }
                 }
                 else// if (!stateMachine.Input.RunIsPressed)
@@ -443,27 +434,27 @@ namespace MasterController.FSM.PlayerFSM
                     if (stateMachine.Input.WalkIsPressed)
                     { // Dash
                         _walkIsPressed = true;
-                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, walkVelocity, Time.deltaTime * 1.5f);
+                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, walkVelocity, deltaTime * 1.5f);
                     }
                     else// if (!stateMachine.Input.WalkIsPressed)
                     {
                         _walkIsPressed = false;
 
-                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, jogVelocity, Time.deltaTime * 1.5f);
+                        velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, jogVelocity, deltaTime * 1.5f);
                     }
                 }
             }
             else if (stateMachine._playerFlying && _movePressed)
             { // Se Flying e Movendo => Gerencia Velocidade de Anima��o de Voo
                 stateMachine._turnSpeed = 10f;
-                velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, 0.5f, Time.deltaTime * 1.0f);
+                velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, 0.5f, deltaTime * 1.0f);
                 if (stateMachine.Input.Mouse2IsPressed && stateMachine._FlyBoost)
                 {   // Dash Fly
-                    velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, 2.0f, Time.deltaTime * 1.5f);
+                    velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, 2.0f, deltaTime * 1.5f);
                 }
                 else
                 {
-                    velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, 0.5f, Time.deltaTime * 3.0f);
+                    velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, 0.5f, deltaTime * 3.0f);
                 }
             }
             else if (stateMachine._playerFlying && !_movePressed)
@@ -475,13 +466,13 @@ namespace MasterController.FSM.PlayerFSM
                 }
                 else
                 {
-                    velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, stopVelocity, Time.deltaTime * 2.0f);
+                    velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, stopVelocity, deltaTime * 2.0f);
                 }
             }
             else
             { // Stopped
                 stateMachine._turnSpeed = 5f;
-                velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, stopVelocity, Time.deltaTime * 3.0f);
+                velocityAnimator = Mathf.MoveTowards(currentVelocityAnimatorZ, stopVelocity, deltaTime * 3.0f);
             }
             //---------------------------------------------------------------------------------------------------------------
             stateMachine.Animator.SetFloat("EixoZ", velocityAnimator);//Z recebe Y
@@ -497,13 +488,13 @@ namespace MasterController.FSM.PlayerFSM
         protected Vector3 PlayerMove()
         {
             float velocityAnimator = stateMachine.Animator.GetFloat("EixoZ");
-            float newVelocity = PlayerMovementVelocity();
+            float newVelocity = PlayerMovementVelocity(Time.fixedDeltaTime);
             float gravityMovement = PlayerFallGravity();
             float jumpingForce = stateMachine._calculateJumpInput;
             Vector3 moveDirection = LookForward();
             stateMachine._slopeDirection = LookForward();
             //---------------------------------------------------------------------------------------------------------------
-            velocityAnimator = Mathf.SmoothStep(velocityAnimator, newVelocity, Time.deltaTime * 25f);
+            velocityAnimator = Mathf.SmoothStep(velocityAnimator, newVelocity, Time.fixedDeltaTime * 25f);
 
             if (!stateMachine._playerFall)//(PlayerGroundCheck())
             {
@@ -511,29 +502,29 @@ namespace MasterController.FSM.PlayerFSM
                 if (!OnSlope())
                 {
                     stateMachine._onSlope = false;
-                    moveDirection = (new Vector3(Mathf.SmoothStep(moveDirection.normalized.x * velocityAnimator, newVelocity, Time.deltaTime),
+                    moveDirection = (new Vector3(Mathf.SmoothStep(moveDirection.normalized.x * velocityAnimator, newVelocity, Time.fixedDeltaTime),
                                                  gravityMovement,//(Gravidade)
-                                                 Mathf.SmoothStep(moveDirection.normalized.z * velocityAnimator, newVelocity, Time.deltaTime)));
+                                                 Mathf.SmoothStep(moveDirection.normalized.z * velocityAnimator, newVelocity, Time.fixedDeltaTime)));
                 }
                 else
                 {
                     stateMachine._onSlope = true;
-                    moveDirection = (new Vector3(Mathf.SmoothStep(GetSlopeMoveDirection().x * velocityAnimator, GetSlopeMoveDirection().x * newVelocity, Time.deltaTime),
+                    moveDirection = (new Vector3(Mathf.SmoothStep(GetSlopeMoveDirection().x * velocityAnimator, GetSlopeMoveDirection().x * newVelocity, Time.fixedDeltaTime),
                                                  GetSlopeMoveDirection().y * velocityAnimator,//(Gravidade)
-                                                 Mathf.SmoothStep(GetSlopeMoveDirection().z * velocityAnimator, GetSlopeMoveDirection().z * newVelocity, Time.deltaTime)));
+                                                 Mathf.SmoothStep(GetSlopeMoveDirection().z * velocityAnimator, GetSlopeMoveDirection().z * newVelocity, Time.fixedDeltaTime)));
                 }
             }
             else if (stateMachine._FlyBoost)
             {
-                moveDirection = (new Vector3(Mathf.SmoothStep(GetSlopeMoveDirection().x * velocityAnimator, GetSlopeMoveDirection().x * newVelocity, Time.deltaTime),
+                moveDirection = (new Vector3(Mathf.SmoothStep(GetSlopeMoveDirection().x * velocityAnimator, GetSlopeMoveDirection().x * newVelocity, Time.fixedDeltaTime),
                                                  GetSlopeMoveDirection().y * velocityAnimator,//(Gravidade)
-                                                 Mathf.SmoothStep(GetSlopeMoveDirection().z * velocityAnimator, GetSlopeMoveDirection().z * newVelocity, Time.deltaTime)));
+                                                 Mathf.SmoothStep(GetSlopeMoveDirection().z * velocityAnimator, GetSlopeMoveDirection().z * newVelocity, Time.fixedDeltaTime)));
             }
             else
             {
-                moveDirection = (new Vector3(Mathf.SmoothStep(moveDirection.normalized.x * velocityAnimator, newVelocity, Time.deltaTime),
+                moveDirection = (new Vector3(Mathf.SmoothStep(moveDirection.normalized.x * velocityAnimator, newVelocity, Time.fixedDeltaTime),
                                              gravityMovement * stateMachine.PlayerRigidbody.mass,//(Gravidade)
-                                             Mathf.SmoothStep(moveDirection.normalized.z * velocityAnimator, newVelocity, Time.deltaTime)));
+                                             Mathf.SmoothStep(moveDirection.normalized.z * velocityAnimator, newVelocity, Time.fixedDeltaTime)));
             }
 #if UNITY_EDITOR
             Debug.DrawRay(stateMachine.PlayerRigidbody.position, moveDirection, Color.blue);
@@ -681,8 +672,6 @@ namespace MasterController.FSM.PlayerFSM
                 if (stateMachine._angle == 0.0f)
                 {
                     stateMachine._bufferCheckDistance = 0.01f;
-                    //stateMachine._aproximateDistance = 0.8f;
-                    if (stateMachine._playerFall) { stateMachine.SwitchState(new FallState(stateMachine)); }
                 }
                 else if (stateMachine._angle <= 25f)
                 {
@@ -690,34 +679,19 @@ namespace MasterController.FSM.PlayerFSM
                     //stateMachine._aproximateDistance = 0.2f;
                     if (stateMachine._playerFall) { PlayerFallGravity(); }
                 }
-                else if (stateMachine._angle >= 40f) // PERFEITO
+                else if (stateMachine._angle >= 50.0f)
                 {
                     stateMachine._bufferCheckDistance = 0.05f;
-                    //stateMachine._aproximateDistance = 0.15f;
-                    //PlayerFallGravity();
-                    if (stateMachine._playerFall) { stateMachine.SwitchState(new FallState(stateMachine)); }
                 }
-                else if (stateMachine._angle >= 50.0f) // PERFEITO
+                else if (stateMachine._angle >= 40f)
                 {
                     stateMachine._bufferCheckDistance = 0.05f;
-                    //stateMachine._aproximateDistance = 3.0f;
-                    //PlayerFallGravity();
-                    if (stateMachine._playerFall) { stateMachine.SwitchState(new FallState(stateMachine)); }
                 }
             }
             else
             {
                 stateMachine._bufferCheckDistance = 0.01f;
-                //stateMachine._aproximateDistance = 0.8f;
-                if (stateMachine._playerFall) { stateMachine.SwitchState(new FallState(stateMachine)); }
             }
-            /*
-            else if (stateMachine._angle != 0.0f)
-            {
-                stateMachine._bufferCheckDistance = 0.01f;
-                stateMachine._aproximateDistance = 0.8f;
-                if (stateMachine._playerFall) { stateMachine.SwitchState(new FallState(stateMachine)); }
-            }*/
         }
 
         //-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------//
@@ -774,9 +748,13 @@ namespace MasterController.FSM.PlayerFSM
         protected bool PlayerGroundCheck()
         {
             bool isGrounded;
-            float sphereCastRadius = stateMachine.CapsuleCollider.radius * stateMachine._groundCheckRadiusMultiplier;
             stateMachine._groundCheckDistanceTolerance = stateMachine.CapsuleCollider.height / 2 + stateMachine._bufferCheckDistance;
-            if (Physics.SphereCast(stateMachine.PlayerRigidbody.position, sphereCastRadius, Vector3.down, out stateMachine._groundCheckHit, stateMachine._groundCheckDistanceTolerance))
+            if (PlayerGroundProbe.TryGetGround(
+                stateMachine.PlayerRigidbody,
+                stateMachine.CapsuleCollider,
+                stateMachine._groundCheckRadiusMultiplier,
+                stateMachine._bufferCheckDistance,
+                out stateMachine._groundCheckHit))
             {
                 isGrounded = true;
                 stateMachine._playerIsGrounded = true;
@@ -843,7 +821,7 @@ namespace MasterController.FSM.PlayerFSM
             }
             if (stateMachine._slideTimer > 0.0f)
             {
-                stateMachine._slideTimer -= 0.1f * Time.deltaTime * stateMachine._slideRechargerTime;
+                stateMachine._slideTimer -= 0.1f * Time.fixedDeltaTime * stateMachine._slideRechargerTime;
                 if (stateMachine._slideTimer < 0.0f)
                 {
                     stateMachine._slideTimer = 0.0f;

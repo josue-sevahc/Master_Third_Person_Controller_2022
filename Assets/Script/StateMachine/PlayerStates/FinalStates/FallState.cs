@@ -22,36 +22,34 @@ namespace MasterController.FSM.PlayerFSM
             GetMoveInput();
             AdvancedPlayerInput();
 
-            //---------------------------------------------------------------------------------------------------------------
-            //METÓDO QUE ROTACIONA O PLAYER
+        }
+
+        public override void UpdatePhysics(float deltaTime)
+        {
             PlayerLook();
-
-            //---------------------------------------------------------------------------------------------------------------
             PlayerFallGravity();
-
             SetCoyoteTimeCounter();
 
-            if (stateMachine._coyoteTimeCounter > 0.0f && stateMachine.Input.JumpIsPressed && !stateMachine._playerJumping) //&& stateMachine._coyoteTimeCounter < stateMachine._coyoteTime 
+            if (stateMachine._coyoteTimeCounter > 0.0f && stateMachine.Input.JumpIsPressed && !stateMachine._playerJumping)
             {
                 stateMachine.SwitchState(new JumpState(stateMachine));
+                return;
             }
 
             if (stateMachine.Input.JumpIsPressed && stateMachine.Input.Mouse2IsPressed)
             {
                 stateMachine.SwitchState(new FlyState(stateMachine));
+                return;
             }
 
             if (stateMachine._aimMode && stateMachine._playerIsGrounded)
             {
                 ChangeAnimatorState("GirarMirando", 0.15f);
                 stateMachine.SwitchState(new AimState(stateMachine));
+                return;
             }
 
             DetectFall();
-
-            //---------------------------------------------------------------------------------------------------------------
-
-            Debug.Log("Enter FallState: UpdateState");
         }
 
         public override void ExitState()
@@ -69,12 +67,14 @@ namespace MasterController.FSM.PlayerFSM
                 ChangeAnimatorState("CaindoParado", 0.15f);
                 stateMachine._fallen = true;
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
             else if (stateMachine._playerIsGrounded && !_runIsPressed && !_movePressed && stateMachine._aimMode)
             {
                 ChangeAnimatorState("CaindoParado", 0.15f);
                 stateMachine._fallen = true;
                 stateMachine.SwitchState(new AimState(stateMachine));
+                return;
             }
             else
             {
@@ -82,6 +82,7 @@ namespace MasterController.FSM.PlayerFSM
                 //ChangeAnimatorState15("Jump_Falling_Right");
                 stateMachine._fallen = true;
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
         }
 
@@ -106,11 +107,6 @@ namespace MasterController.FSM.PlayerFSM
             {
                 AnimTouchGround();
             }
-        }
-
-        public override void UpdatePhysics(float deltaTime)
-        {
-            
         }
     }
 }

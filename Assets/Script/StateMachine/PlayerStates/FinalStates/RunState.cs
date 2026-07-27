@@ -40,7 +40,6 @@ namespace MasterController.FSM.PlayerFSM
                 stateMachine.SwitchState(new SlideState(stateMachine));
             }*/
 
-            Debug.Log("Enter RunState: UpdateState");
         }
 
         public override void UpdatePhysics(float deltaTime)

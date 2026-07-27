@@ -35,93 +35,26 @@ public class InputReader : MonoBehaviour, InputControll.IPlayerActions
 
     //---------------------------------------------------------------------------------------------------------------
 
-    void Start()
-    {
-        Input.Player.SetCallbacks(this);
-    }
-
     private void OnEnable()
     {
         Input = new InputControll();
+        Input.Player.SetCallbacks(this);
         Input.Player.Enable();
-
-        Input.Player.Move.performed += SetMove;
-        Input.Player.Move.canceled += SetMove;
-
-        Input.Player.Look.performed += SetLook;
-        Input.Player.Look.canceled += SetLook;
-
-        Input.Player.Run.started += SetRun;
-        Input.Player.Run.canceled += SetRun;
-
-        Input.Player.Walk.started += SetWalk;
-        Input.Player.Walk.canceled += SetWalk;
-
-        Input.Player.Action1.started += SetAction1;
-        Input.Player.Action1.canceled += SetAction1;
-
-        Input.Player.Jump.started += SetJump;
-        Input.Player.Jump.canceled += SetJump;
     }
 
     private void OnDisable()
     {
-        Input.Player.Move.performed -= SetMove;
-        Input.Player.Move.canceled -= SetMove;
+        if (Input == null)
+            return;
 
-        Input.Player.Look.performed -= SetLook;
-        Input.Player.Look.canceled -= SetLook;
-
-        Input.Player.Run.started -= SetRun;
-        Input.Player.Run.canceled -= SetRun;
-
-        Input.Player.Walk.started -= SetWalk;
-        Input.Player.Walk.canceled -= SetWalk;
-
-        Input.Player.Action1.started -= SetAction1;
-        Input.Player.Action1.canceled -= SetAction1;
-
-        Input.Player.Jump.started -= SetJump;
-        Input.Player.Jump.canceled -= SetJump;
-
+        Input.Player.SetCallbacks(null);
         Input.Player.Disable();
+        Input.Dispose();
+        Input = null;
     }
 
     // 2- Incorporar herança de InputControll.IPlayerActions (Interface)
     //---------------------------------------------------------------------------------------------------------------
-    public void SetMove(InputAction.CallbackContext context)
-    {
-        MoveInput = context.ReadValue<Vector2>();
-        MovePressed = !(MoveInput == Vector2.zero);
-    }
-
-    public void SetLook(InputAction.CallbackContext context)
-    {
-        LookInput = context.ReadValue<Vector2>();
-    }
-
-    public void SetRun(InputAction.CallbackContext context)
-    {
-        RunIsPressed = context.started;
-    }
-
-    public void SetWalk(InputAction.CallbackContext context)
-    {
-        WalkIsPressed = context.started;
-    }
-
-    public void SetAction1(InputAction.CallbackContext context)
-    {
-        Action1IsPressed = context.started;
-    }
-
-    public void SetJump(InputAction.CallbackContext context)
-    {
-        //JumpIsPressed = context.started;
-    }
-
-    //---------------------------------------------------------------------------------------------------------------
-
     public void OnMouse1(InputAction.CallbackContext context)
     {
         if (context.started) Mouse1IsPressed = true;
@@ -145,8 +78,8 @@ public class InputReader : MonoBehaviour, InputControll.IPlayerActions
 
     public void OnScroll(InputAction.CallbackContext context)
     {
-        ScrollIsPressed = context.started;
-        if (context.performed) { Input.Player.Scroll.performed += x => ScrollY = x.ReadValue<float>(); }
+        ScrollIsPressed = context.performed;
+        ScrollY = context.canceled ? 0.0f : context.ReadValue<float>();
     }
 
     public void RegisterCallback(Action callback)
@@ -161,27 +94,28 @@ public class InputReader : MonoBehaviour, InputControll.IPlayerActions
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        
+        MoveInput = context.ReadValue<Vector2>();
+        MovePressed = MoveInput != Vector2.zero;
     }
 
     public void OnLook(InputAction.CallbackContext context)
     {
-        
+        LookInput = context.ReadValue<Vector2>();
     }
 
     public void OnRun(InputAction.CallbackContext context)
     {
-        
+        RunIsPressed = context.ReadValueAsButton();
     }
 
     public void OnWalk(InputAction.CallbackContext context)
     {
-        
+        WalkIsPressed = context.ReadValueAsButton();
     }
 
     public void OnAction1(InputAction.CallbackContext context)
     {
-        
+        Action1IsPressed = context.ReadValueAsButton();
     }
 
     public void OnJump(InputAction.CallbackContext context)

@@ -1,0 +1,20 @@
+{
+  "name": "Controller.EditModeTests",
+  "rootNamespace": "MasterController.Tests",
+  "references": [
+    "ScriptsAssembly"
+  ],
+  "includePlatforms": [
+    "Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

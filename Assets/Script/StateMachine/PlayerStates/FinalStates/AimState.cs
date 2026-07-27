@@ -61,6 +61,7 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState("Andando", 0.15f);
                 stateMachine.SwitchState(new MoveState(stateMachine));
+                return;
             }
             else
             {
@@ -71,18 +72,21 @@ namespace MasterController.FSM.PlayerFSM
             if (stateMachine._playerFall)
             {
                 stateMachine.SwitchState(new FallState(stateMachine));
+                return;
             }
 
             if (!_movePressed && stateMachine.Input.JumpIsPressed && !stateMachine._playerFall && stateMachine._playerIsGrounded)
             {
                 ChangeAnimatorState("StartJump", 0.15f);
                 stateMachine.SwitchState(new JumpState(stateMachine));
+                return;
             }
 
             if (_movePressed && stateMachine.Input.JumpIsPressed && !stateMachine._playerFall && stateMachine._playerIsGrounded)
             {
                 ChangeAnimatorState("EscapeIdle", 0.15f);
                 stateMachine.SwitchState(new EscapeState(stateMachine));
+                return;
             }
         }
 
