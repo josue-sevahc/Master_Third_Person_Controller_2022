@@ -1,0 +1,27 @@
+# Unity-generated data: recreate locally instead of versioning.
+/[Ll]ibrary/
+/Library.bak/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/MemoryCaptures/
+/Recordings/
+
+# Generated IDE/project files.
+/.vs/
+/.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# OS files.
+.DS_Store
+Thumbs.db

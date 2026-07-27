@@ -1,0 +1,518 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1032951345735542
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4365622338080734}
+  - component: {fileID: 54129255612350156}
+  - component: {fileID: 82353657893296138}
+  - component: {fileID: 114254315583845066}
+  - component: {fileID: 136557606449627982}
+  m_Layer: 0
+  m_Name: Grenade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4365622338080734
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032951345735542}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -11.198452, y: -3.6999998, z: 6.713}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4684299771808686}
+  - {fileID: 4186704713013466}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &54129255612350156
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032951345735542}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!82 &82353657893296138
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032951345735542}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
+--- !u!114 &114254315583845066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032951345735542}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81dd2a68f7d24a70ab0b38d1ee033df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Controller: {fileID: 0}
+  AIController: {fileID: 0}
+  WeaponManager: {fileID: 0}
+  OriginalScript: {fileID: 0}
+  ScopeScreen: {fileID: 0}
+  Parent: {fileID: 0}
+  ColliderToCheckWalls: {fileID: 0}
+  GrenadeParameters:
+    GrenadeSpeed: 20
+    GrenadeExplosionTime: 5
+    ExplodeWhenTouchGround: 1
+    GrenadeExplosion: {fileID: 1766978786774910, guid: e0dc4d47bced6d54ab1461804114b5d0,
+      type: 3}
+    ThrowAudio: {fileID: 8300000, guid: af5d4051afa0b465e99a72975914ddb9, type: 3}
+    GrenadeThrow_FPS: {fileID: 7400000, guid: 1feb6265d265c462daf5307f9ea53b99, type: 3}
+    GrenadeThrow_TPS_TDS: {fileID: 7400104, guid: dbd726d202268459e86214e29b725db3,
+      type: 3}
+  IkObjects:
+    RightObject: {fileID: 0}
+    LeftObject: {fileID: 0}
+    RightAimObject: {fileID: 0}
+    LeftAimObject: {fileID: 0}
+    RightCrouchObject: {fileID: 0}
+    LeftCrouchObject: {fileID: 0}
+    RightWallObject: {fileID: 0}
+    LeftWallObject: {fileID: 0}
+    RightElbowObject: {fileID: 0}
+    LeftElbowObject: {fileID: 0}
+  BodyObjects:
+    RightHand: {fileID: 0}
+    LeftHand: {fileID: 0}
+    TopBody: {fileID: 0}
+    Head: {fileID: 0}
+    Hips: {fileID: 0}
+    Chest: {fileID: 0}
+  Attacks:
+  - AttackType: 5
+    BulletsSettings:
+    - Active: 1
+      weapon_damage: 0
+      RateOfShoot: 0.5
+      ScatterOfBullets: 0
+    - Active: 1
+      weapon_damage: 0
+      RateOfShoot: 0.5
+      ScatterOfBullets: 0
+    WeaponAttack: {fileID: 0}
+    WeaponAutoShoot: {fileID: 0}
+    WeaponReload: {fileID: 0}
+    weapon_damage: 18
+    RateOfShoot: 0.5
+    ScatterOfBullets: 0
+    currentBulletType: 0
+    curAmmo: 12
+    maxAmmo: 12
+    inventoryAmmo: 10
+    Rocket: {fileID: 0}
+    Fire: {fileID: 0}
+    Tracer: {fileID: 0}
+    MuzzleFlash: {fileID: 0}
+    Shell: {fileID: 0}
+    AttackSpawnPoint: {fileID: 4186704713013466}
+    ShellPoint: {fileID: 0}
+    AttackCollider: {fileID: 0}
+    AttackAudio: {fileID: 0}
+    ReloadAudio: {fileID: 0}
+    NoAmmoShotAudio: {fileID: 0}
+    AmmoType: grenades
+  IkSlots:
+  - fpsSettingsSlot: 0
+    tpsSettingsSlot: 0
+    tpsCrouchSettingsSlot: 0
+    tdsSettingsSlot: 0
+    currentTag: 0
+  DebugMode: 0
+  currentAttack: 0
+  scopeDepth: 0
+  aimTextureDepth: 0
+  DropWeaponAudio: {fileID: 0}
+  PickUpWeaponAudio: {fileID: 0}
+  characterAnimations:
+    WeaponIdle: {fileID: 0}
+    TakeWeapon: {fileID: 0}
+    WeaponWalk: {fileID: 0}
+    WeaponRun: {fileID: 0}
+    RemoveWeapon: {fileID: 0}
+    anim: {fileID: 0}
+  WeaponImage: {fileID: 2800000, guid: 23e570907e91f45f0a27f1daf290072b, type: 3}
+  AimCrosshairTexture: {fileID: 0}
+  WeaponInfos:
+  - SaveTime: {x: 18, y: 56, z: 27}
+    SaveDate: {x: 25, y: 9, z: 2019}
+    HasTime: 1
+    disableIkInNormalState: 0
+    disableIkInCrouchState: 0
+    WeaponSize: {x: 1.0000007, y: 1.0000007, z: 1.0000008}
+    WeaponPosition: {x: -0.002, y: 0.192, z: 0.096}
+    WeaponRotation: {x: 0.000018961557, y: 92.804146, z: -0.000022181772}
+    RightHandPosition: {x: 0, y: 0, z: 0}
+    LeftHandPosition: {x: 0, y: 0, z: 0}
+    RightHandRotation: {x: 0, y: 0, z: 0}
+    LeftHandRotation: {x: 0, y: 0, z: 0}
+    RightCrouchHandPosition: {x: 0, y: 0, z: 0}
+    LeftCrouchHandPosition: {x: 0, y: 0, z: 0}
+    RightCrouchHandRotation: {x: 0, y: 0, z: 0}
+    LeftCrouchHandRotation: {x: 0, y: 0, z: 0}
+    RightAimPosition: {x: 0, y: 0, z: 0}
+    LeftAimPosition: {x: 0, y: 0, z: 0}
+    RightAimRotation: {x: 0, y: 0, z: 0}
+    LeftAimRotation: {x: 0, y: 0, z: 0}
+    RightElbowPosition: {x: 0, y: 0, z: 0}
+    LeftElbowPosition: {x: 0, y: 0, z: 0}
+    RightHandWallPosition: {x: 0, y: 0, z: 0}
+    LeftHandWallPosition: {x: 0, y: 0, z: 0}
+    RightHandWallRotation: {x: 0, y: 0, z: 0}
+    LeftHandWallRotation: {x: 0, y: 0, z: 0}
+    FingersRightX: 0
+    FingersLeftX: 0
+    FingersRightY: 0
+    FingersLeftY: 0
+    FingersRightZ: 0
+    FingersLeftZ: 0
+    ThumbRightX: 0
+    ThumbLeftX: 0
+    ThumbRightY: 0
+    ThumbLeftY: 0
+    ThumbRightZ: 0
+    ThumbLeftZ: 0
+    CheckWallsColliderSize: {x: 1, y: 1, z: 1}
+    CheckWallsBoxPosition: {x: 0, y: 0, z: 0}
+    CheckWallsBoxRotation: {x: 0, y: 0, z: 0}
+    timeInHand_FPS: 2
+    timeBeforeCreating_FPS: 1
+    timeInHand_TPS: 0.6
+    timeBeforeCreating_TPS: 0.26
+  - SaveTime: {x: 0, y: 0, z: 0}
+    SaveDate: {x: 0, y: 0, z: 0}
+    HasTime: 0
+    disableIkInNormalState: 0
+    disableIkInCrouchState: 0
+    WeaponSize: {x: 0, y: 0, z: 0}
+    WeaponPosition: {x: 0, y: 0, z: 0}
+    WeaponRotation: {x: 0, y: 0, z: 0}
+    RightHandPosition: {x: 0, y: 0, z: 0}
+    LeftHandPosition: {x: 0, y: 0, z: 0}
+    RightHandRotation: {x: 0, y: 0, z: 0}
+    LeftHandRotation: {x: 0, y: 0, z: 0}
+    RightCrouchHandPosition: {x: 0, y: 0, z: 0}
+    LeftCrouchHandPosition: {x: 0, y: 0, z: 0}
+    RightCrouchHandRotation: {x: 0, y: 0, z: 0}
+    LeftCrouchHandRotation: {x: 0, y: 0, z: 0}
+    RightAimPosition: {x: 0, y: 0, z: 0}
+    LeftAimPosition: {x: 0, y: 0, z: 0}
+    RightAimRotation: {x: 0, y: 0, z: 0}
+    LeftAimRotation: {x: 0, y: 0, z: 0}
+    RightElbowPosition: {x: 0, y: 0, z: 0}
+    LeftElbowPosition: {x: 0, y: 0, z: 0}
+    RightHandWallPosition: {x: 0, y: 0, z: 0}
+    LeftHandWallPosition: {x: 0, y: 0, z: 0}
+    RightHandWallRotation: {x: 0, y: 0, z: 0}
+    LeftHandWallRotation: {x: 0, y: 0, z: 0}
+    FingersRightX: 0
+    FingersLeftX: 0
+    FingersRightY: 0
+    FingersLeftY: 0
+    FingersRightZ: 0
+    FingersLeftZ: 0
+    ThumbRightX: 0
+    ThumbLeftX: 0
+    ThumbRightY: 0
+    ThumbLeftY: 0
+    ThumbRightZ: 0
+    ThumbLeftZ: 0
+    CheckWallsColliderSize: {x: 1, y: 1, z: 1}
+    CheckWallsBoxPosition: {x: 0, y: 0, z: 0}
+    CheckWallsBoxRotation: {x: 0, y: 0, z: 0}
+    timeInHand_FPS: 2
+    timeBeforeCreating_FPS: 1
+    timeInHand_TPS: 2
+    timeBeforeCreating_TPS: 1
+  CurrentWeaponInfo: []
+  WeaponParent: 0
+  Direction: {x: 0, y: 0, z: 0}
+  inputs: {fileID: 11400000, guid: c647da03305eb437887679be51a2d70c, type: 2}
+  currentTab: Attacks
+  enumNames:
+  - Slot 1
+  - Slot 2
+  attacksNames:
+  - Bullet attack
+  - Grenade
+  inspectorTabTop: 0
+  bulletTypeInspectorTab: 0
+  inspectorTabBottom: 3
+  SettingsSlotIndex: 0
+  lastSettingsSlotIndex: 0
+  canUseValuesInAdjustment: 0
+  SwitchToFpCamera: 0
+  WasSetSwitchToFP: 0
+  UseScope: 0
+  UseAimTexture: 0
+  IsReloadEnabled: 0
+  AttackAudioPlay: 0
+  IsAimEnabled: 0
+  UIButtonAttack: 0
+  ActiveAimTPS: 0
+  ActiveAimFPS: 0
+  canAttack: 0
+  TakeWeaponInAimMode: 1
+  TakeWeaponInWallMode: 1
+  TakeWeaponInCrouchlMode: 1
+  CanUseIK: 0
+  CanUseElbowIK: 0
+  CanUseWallIK: 0
+  CanUseCrouchIK: 0
+  CanUseAimIK: 0
+  hasAimIKChanged: 0
+  hasWallIKChanged: 0
+  hasCrouchIKChanged: 0
+  wallDetect: 0
+  isMultiplayerWeapon: 0
+  MultiplayerReload: 0
+  MultiplayerAttack: 0
+  MultiplayerFire: 0
+  MultiplayerRocket: 0
+  MultiplayerRocketRaycast: 0
+  MultiplayerBulletHit: 0
+  MultiplayerAim: 0
+  MultiplayerChangeAttack: 0
+  ActiveDebug: 0
+  PickUpWeapon: 0
+  parent: {fileID: 0}
+  setCrouchHands: 0
+  pressAimButtonOnce: 0
+  _scatter: 0
+--- !u!136 &136557606449627982
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032951345735542}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.09
+  m_Height: 0.32
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1428441788221120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4684299771808686}
+  - component: {fileID: 33829717382641240}
+  - component: {fileID: 23233973488316450}
+  m_Layer: 0
+  m_Name: Render
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4684299771808686
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428441788221120}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4365622338080734}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &33829717382641240
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428441788221120}
+  m_Mesh: {fileID: 4300000, guid: 97be67e98b9061343b958ab384c4a1fa, type: 3}
+--- !u!23 &23233973488316450
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428441788221120}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!1 &1943448554580684
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4186704713013466}
+  m_Layer: 0
+  m_Name: Attack Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4186704713013466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943448554580684}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4365622338080734}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
