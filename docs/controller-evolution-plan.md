@@ -28,10 +28,13 @@
 - Foram criados testes EditMode para o contrato de `SwitchState`.
 - `JumpState` e `EscapeState` separam cálculo de impulso da decisão de troca;
   toda transição efetivada em `UpdatePhysics` retorna no mesmo tick.
+- As rotinas físicas ativas de rotação, suavização e mira em
+  `PlayerBaseState` usam `Time.fixedDeltaTime`; o contador experimental sem
+  chamadas permanece fora deste recorte.
 
 Validação manual inicial de EditMode e PlayMode em `UpgradeSystem.unity` foi
-confirmada. O checklist deve ser repetido para as regras de salto e escape
-desta entrega antes de avançar o ciclo.
+confirmada. O checklist deve ser repetido para as regras de salto, escape e
+consistência de movimento desta entrega antes de avançar o ciclo.
 
 Cada correção deve atualizar `correction-log.md` e, quando mudar uma regra,
 `transition-matrix.md` e `regression-checklist.md`.

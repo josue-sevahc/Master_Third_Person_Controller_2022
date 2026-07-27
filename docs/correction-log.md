@@ -14,3 +14,4 @@
 | 2026-07-27 | Regressão | `UpgradeSystem.unity` definido como baseline único de alteração e teste; ADR-001 substituída por ADR-002 | evita cópias de cena e restringe o escopo de mudanças | arquivo e `.meta` confirmados; abertura no Unity validada |
 | 2026-07-27 | Validação | EditMode e PlayMode iniciais em `UpgradeSystem.unity` confirmados pelo responsável do projeto | baseline disponível para o próximo recorte | confirmação manual |
 | 2026-07-27 | Salto/Escape | cálculo de impulso não chama mais `SwitchState`; `UpdatePhysics` aplica `Fall`/`Move` e retorna | impede força e lógica remanescentes do estado anterior no mesmo tick | inspeção estática; regressão dirigida pendente |
+| 2026-07-27 | Física | interpolações ativas de rotação, animação e força em `PlayerBaseState` passaram a usar `fixedDeltaTime` | movimento físico deixa de depender do frame de renderização | inspeção estática; regressão dirigida pendente |

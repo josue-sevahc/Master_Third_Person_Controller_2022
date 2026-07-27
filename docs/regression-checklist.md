@@ -20,5 +20,7 @@ Cena: `Assets/Scenes/UpgradeSystem.unity`
 - [ ] Cair com coyote time ativo: testar, separadamente, salto, voo e mira;
   confirmar que somente a transição de maior prioridade ocorre.
 - [ ] Ao pular subindo ladeira animação fica travada em multiplus kicks e desliza até sair da inclinação.
-- [ ] Botão de mira "botão direito do mouse" se pressionado antes e durante pulo trava animação de pulo.
+- [ ] Botão de mira "botão direito do mouse" se pressionado antes e durante pulo trava animação de pulo (Personagem entra em flutuação deslizando com animação de pulo travada).
 - [ ] Animaçao de caminhada está lenta e gera movimento quase em camera lenta (Ajustar velocidade e movimento para manter sincronia atual)
+- [ ] Repetir locomoção, mira e salto com diferentes taxas de renderização; a
+  rotação, suavização e deslocamento físico devem manter a mesma resposta.

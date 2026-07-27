@@ -302,17 +302,17 @@ namespace MasterController.FSM.PlayerFSM
                 if (lookDirectionX < inputDirection.y)
                 {   //Debug.Log("Olhou pra Esquerda");
 
-                    currentRotation = Mathf.MoveTowards(currentRotation, 0.0f, Time.deltaTime * 1.5f);
+                    currentRotation = Mathf.MoveTowards(currentRotation, 0.0f, Time.fixedDeltaTime * 1.5f);
                     stateMachine.Animator.SetFloat("ForwardRotation", currentRotation);
                 }
                 else if (lookDirectionX == inputDirection.y)
                 {
-                    currentRotation = Mathf.MoveTowards(currentRotation, 0.5f, Time.deltaTime);
+                    currentRotation = Mathf.MoveTowards(currentRotation, 0.5f, Time.fixedDeltaTime);
                     stateMachine.Animator.SetFloat("ForwardRotation", currentRotation);
                 }
                 else //Debug.Log("Olhou pra Direita");
                 {
-                    currentRotation = Mathf.MoveTowards(currentRotation, 1.0f, Time.deltaTime * 1.5f);
+                    currentRotation = Mathf.MoveTowards(currentRotation, 1.0f, Time.fixedDeltaTime * 1.5f);
                     stateMachine.Animator.SetFloat("ForwardRotation", currentRotation);
                 }
             }
@@ -322,7 +322,7 @@ namespace MasterController.FSM.PlayerFSM
                 /* Atirar apenas quando a arma estiver voltada para a frente. (Em Processo)
                 if (stateMachine._fireMode && lookDirectionX == inputDirection.y)
                 {
-                    currentRotation = Mathf.MoveTowards(currentRotation, 0.5f, Time.deltaTime * 3.0f);
+                    currentRotation = Mathf.MoveTowards(currentRotation, 0.5f, Time.fixedDeltaTime * 3.0f);
                     stateMachine.Animator.SetFloat("ForwardRotation", currentRotation);
                     stateMachine._forward = true;
                 }
@@ -355,7 +355,7 @@ namespace MasterController.FSM.PlayerFSM
             if (inputDir != Vector3.zero)
             {
                 // 4-PLICAR MUDAN�A DE DIRE��O PARA A FRENTE DO PERSONAGEM PARA A DIRE��O DE ENTRADA DA CAMERA DE FORMA SUAVE USANDO A VELOCIDADE DE GIRO(TURNSPEED)
-                stateMachine.PlayerObj.forward = Vector3.Slerp(stateMachine.PlayerObj.forward, inputDir.normalized, Time.deltaTime * stateMachine._turnSpeed);
+                stateMachine.PlayerObj.forward = Vector3.Slerp(stateMachine.PlayerObj.forward, inputDir.normalized, Time.fixedDeltaTime * stateMachine._turnSpeed);
             }
 
         }
@@ -393,7 +393,7 @@ namespace MasterController.FSM.PlayerFSM
         protected float PlayerMovementVelocity(float deltaTime = -1.0f)
         {
             if (deltaTime < 0.0f)
-                deltaTime = Time.deltaTime;
+                deltaTime = Time.fixedDeltaTime;
 
             float currentVelocityAnimatorZ = stateMachine.Animator.GetFloat("EixoZ");
 
@@ -580,21 +580,21 @@ namespace MasterController.FSM.PlayerFSM
             Vector3 moveDirection;
             //---------------------------------------------------------------------------------------------------------------
 
-            velocityAnimator = Mathf.SmoothStep(velocityAnimator, newVelocity, Time.deltaTime * 25f);
+            velocityAnimator = Mathf.SmoothStep(velocityAnimator, newVelocity, Time.fixedDeltaTime * 25f);
 
             TouchGround();
-            velocityAnimatorX = Mathf.MoveTowards(velocityAnimatorX, 0.5f, Time.deltaTime * 1.5f);
-            velocityAnimatorZ = Mathf.MoveTowards(velocityAnimatorZ, 0.5f, Time.deltaTime * 1.5f);
+            velocityAnimatorX = Mathf.MoveTowards(velocityAnimatorX, 0.5f, Time.fixedDeltaTime * 1.5f);
+            velocityAnimatorZ = Mathf.MoveTowards(velocityAnimatorZ, 0.5f, Time.fixedDeltaTime * 1.5f);
             if (!OnSlope() && !_runIsPressed && (horizontalInput != stopVelocity || verticalInput != stopVelocity))
             {
                 stateMachine._onSlope = false;
-                moveDirection = stateMachine.PlayerRigidbody.transform.TransformDirection(new Vector3(horizontalInput, PlayerFallGravity(), verticalInput).normalized * Time.deltaTime * 50);
+                moveDirection = stateMachine.PlayerRigidbody.transform.TransformDirection(new Vector3(horizontalInput, PlayerFallGravity(), verticalInput).normalized * Time.fixedDeltaTime * 50);
                 stateMachine.PlayerRigidbody.AddForce(moveDirection.x * multiplier, moveDirection.y, moveDirection.z * multiplier, ForceMode.Force);
             }
             else
             {
                 stateMachine._onSlope = true;
-                moveDirection = stateMachine.PlayerRigidbody.transform.TransformDirection(new Vector3(horizontalInput, GetSlopeMoveDirection().y, verticalInput).normalized * Time.deltaTime * 50);
+                moveDirection = stateMachine.PlayerRigidbody.transform.TransformDirection(new Vector3(horizontalInput, GetSlopeMoveDirection().y, verticalInput).normalized * Time.fixedDeltaTime * 50);
                 stateMachine.PlayerRigidbody.AddForce(moveDirection.x * 1000, moveDirection.y * 1000, moveDirection.z * 1000, ForceMode.Force);
             }
             stateMachine._playerForce = moveDirection;
