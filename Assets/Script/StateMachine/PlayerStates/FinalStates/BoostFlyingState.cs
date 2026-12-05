@@ -18,7 +18,7 @@ namespace MasterController.FSM.PlayerFSM
         public override void UpdateLogic(float deltaTime)
         {
             //---------------------------------------------------------------------------------------------------------------
-            //METÓDO DE ENTRADA
+            //METï¿½DO DE ENTRADA
             GetMoveInput();
 
         }
@@ -26,11 +26,11 @@ namespace MasterController.FSM.PlayerFSM
         public override void UpdatePhysics(float deltaTime)
         {
             //---------------------------------------------------------------------------------------------------------------
-            //METÓDO QUE ROTACIONA O PLAYER
+            //METï¿½DO QUE ROTACIONA O PLAYER
             PlayerLook();
 
             //---------------------------------------------------------------------------------------------------------------
-            //METÓDO QUE MOVIMENTA O PLAYER
+            //METï¿½DO QUE MOVIMENTA O PLAYER
 
             AdvancedPlayerInput();
 
@@ -51,13 +51,13 @@ namespace MasterController.FSM.PlayerFSM
             if (stateMachine._playerFlying)
             {
                 BoostFlying();
-            }
+            }/*
             else
             {
                 ChangeAnimatorState("Andando", 0.15f);
                 stateMachine.SwitchState(new MoveState(stateMachine));
                 return;
-            }
+            }*/
         }
 
         public override void ExitState()
@@ -69,16 +69,16 @@ namespace MasterController.FSM.PlayerFSM
         {
             Vector3 flyDirection;
             if (stateMachine._flyTimeCounter < 0.0f || !_mouse2IsPressed)
-            { // Se contador de Boost Flying for menor que zero => Fly Boost é false e Retorna ao Fly State
+            { // Se contador de Boost Flying for menor que zero => Fly Boost ï¿½ false e Retorna ao Fly State
                 Debug.Log("Voou Normal");
                 stateMachine._FlyBoost = false;
                 stateMachine.SwitchState(new FlyState(stateMachine));
                 return;
             }
             else if (_mouse2IsPressed && stateMachine._flyTimeCounter > 0.0f && (_movePressed || _jumpIsPressed || _runIsPressed))
-            { // Se Dash está Pressionado e se contador de Boost Flying for maior que zero => Aplica Impulso de Fly Boost
+            { // Se Dash estï¿½ Pressionado e se contador de Boost Flying for maior que zero => Aplica Impulso de Fly Boost
                 FlyBoostCounter();
-                Debug.Log("Voou Rápido");
+                Debug.Log("Voou Rï¿½pido");
                 flyDirection = new Vector3(LookForward().x * PlayerMovementVelocity() / 2, PlayerFly() / 4, LookForward().z * PlayerMovementVelocity() / 2);
                 stateMachine.PlayerRigidbody.AddForce(flyDirection, ForceMode.Impulse);
                 stateMachine._flyDirection = flyDirection;

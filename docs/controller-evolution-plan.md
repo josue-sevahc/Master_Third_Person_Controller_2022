@@ -32,6 +32,18 @@
   `PlayerBaseState` usam `Time.fixedDeltaTime`; o contador experimental sem
   chamadas permanece fora deste recorte.
 
+## Diagnóstico pendente de correção — mira/disparo
+
+Em `UpgradeSystem.unity`, o jogador não possui `WeaponManager`, enquanto o
+fluxo de combate exige esse componente, um `weaponHolder` e uma arma marcada
+como selecionável. Como `_isEquipped` inicia falso, `SetAimState` bloqueia
+entrada em `AimState`. Os bindings e callbacks de `Mouse1`/`Mouse2` existem;
+o defeito é de configuração e ciclo de equipamento, não de leitura do input.
+
+Próxima correção possível (requer aprovação): restaurar de forma explícita a
+configuração mínima de armas no baseline e sincronizar o estado de
+equipamento sem depender de um valor serializado duplicado.
+
 Validação manual inicial de EditMode e PlayMode em `UpgradeSystem.unity` foi
 confirmada. O checklist deve ser repetido para as regras de salto, escape e
 consistência de movimento desta entrega antes de avançar o ciclo.

@@ -8,9 +8,9 @@ namespace MasterController.FSM.PlayerFSM
     using MasterController.WeaponSystem;
     public class PlayerStateMachine : StateMachineManager
     {
-        //Context - Resoponsável por chamar os estados
-        //Herdando a StateMachineManager que herda MonoBehaviour, a máquina de estado do jogador
-        //pode estar presa a um objeto como um comportamento mono, mas também tem o switchState e todo o resto
+        //Context - Resoponsï¿½vel por chamar os estados
+        //Herdando a StateMachineManager que herda MonoBehaviour, a mï¿½quina de estado do jogador
+        //pode estar presa a um objeto como um comportamento mono, mas tambï¿½m tem o switchState e todo o resto
 
         //---------------------------------------------------------------------------------------------------------------
         //VARIAVEIS DE CONTROLE DE COMBATE
@@ -48,7 +48,7 @@ namespace MasterController.FSM.PlayerFSM
 
         //---------------------------------------------------------------------------------------------------------------
         // VELOCIDADE DE GIRO
-        [Header("ROTAÇÃO")]
+        [Header("ROTAï¿½ï¿½O")]
 
         [field: SerializeField] public float _turnSpeed;
 
@@ -69,16 +69,16 @@ namespace MasterController.FSM.PlayerFSM
         [field: SerializeField] public float _EixoY = 0.0f;
 
         //---------------------------------------------------------------------------------------------------------------
-        //VARIAVEIS DE CHECAGEM DO CHÃO
+        //VARIAVEIS DE CHECAGEM DO CHï¿½O
 
-        [Header("TOCAR O CHÃO")]
+        [Header("TOCAR O CHï¿½O")]
 
         [field: SerializeField] public bool _touchGround;
         [field: SerializeField] public float _touchGroundDistance = 0.0f;
         [field: SerializeField] public float _baseCounter = 0.01f;
         [field: SerializeField] [Range(0.001f, 0.9f)] public float _checkTouchGround = 0.001f;
 
-        [Header("CHECAR CHÃO")]
+        [Header("CHECAR CHï¿½O")]
         [field: SerializeField] public bool _playerIsGrounded; //{ get; private set; }
         [field: SerializeField] public bool _playerBaseGrounded; //{ get; private set; }
         [field: SerializeField] public float _groundCheckDistanceTolerance = 0.01f;
@@ -159,7 +159,7 @@ namespace MasterController.FSM.PlayerFSM
 
         //---------------------------------------------------------------------------------------------------------------
         [Header("Level Update")]
-        [field: SerializeField] public float _slideDivider = 8.0f; // Quanto menor maior a potência do Slide
+        [field: SerializeField] public float _slideDivider = 8.0f; // Quanto menor maior a potï¿½ncia do Slide
         [field: SerializeField] public float _slideRechargerTime = 1.0f; //
 
         //---------------------------------------------------------------------------------------------------------------
@@ -171,8 +171,8 @@ namespace MasterController.FSM.PlayerFSM
         [field: SerializeField] public float _timer = 0.0f;
 
         //---------------------------------------------------------------------------------------------------------------
-        //VARIAVEIS DE CONTROLE DE COLISÃO
-        [Header("COLISÃO")]
+        //VARIAVEIS DE CONTROLE DE COLISï¿½O
+        [Header("COLISï¿½O")]
 
         [field: SerializeField] public CapsuleCollider CapsuleCollider = null;
         [field: SerializeField] public Transform rayCast = null;
@@ -185,15 +185,15 @@ namespace MasterController.FSM.PlayerFSM
         [field: SerializeField] public Vector3 PlayerLookInput = Vector3.zero;
 
         //---------------------------------------------------------------------------------------------------------------
-        // ANIMAÇÃO
-        [Header("ANIMAÇÃO")]
+        // ANIMAï¿½ï¿½O
+        [Header("ANIMAï¿½ï¿½O")]
 
         [field: SerializeField] public GameObject PlayerModel;
         [field: SerializeField] public Animator Animator;
 
         //---------------------------------------------------------------------------------------------------------------
-        //VARIAVEIS DE CONTROLE DE VISÃO
-        [Header("VISÃO")]
+        //VARIAVEIS DE CONTROLE DE VISï¿½O
+        [Header("VISï¿½O")]
 
         [field: SerializeField] public Transform MainCamera = null;
         [field: SerializeField] public Transform Player = null;
@@ -217,5 +217,5 @@ namespace MasterController.FSM.PlayerFSM
 
             SwitchState(new MoveState(this));
         }
-    }   
+    }
 }

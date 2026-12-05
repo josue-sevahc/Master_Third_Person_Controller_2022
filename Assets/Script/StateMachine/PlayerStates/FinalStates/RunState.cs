@@ -22,12 +22,13 @@ namespace MasterController.FSM.PlayerFSM
             SetAimState();
 
             SetCursorState();
-            
+
             //---------------------------------------------------------------------------------------------------------------
             /*
             if (stateMachine._onSlope)
             {
                 stateMachine.SwitchState(new SlopeState(stateMachine));
+                return;
             }*/
             /*---------------------------------------------------------------------------------------------------------------
             if (stateMachine._slided && !stateMachine._slide && stateMachine._slideTimer == 0.0f)
@@ -38,6 +39,7 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState15("Slide_Start");
                 stateMachine.SwitchState(new SlideState(stateMachine));
+                return;
             }*/
 
         }
@@ -72,6 +74,10 @@ namespace MasterController.FSM.PlayerFSM
                 stateMachine.SwitchState(new AimState(stateMachine));
                 return;
             }
+            else
+            {
+                PlayerMove();
+            }
             //---------------------------------------------------------------------------------------------------------------
             if (!_runIsPressed && _movePressed && stateMachine._currentVelocityAnimatorZ <= 2.0f)
             {
@@ -99,6 +105,7 @@ namespace MasterController.FSM.PlayerFSM
                 return;
             }
             //---------------------------------------------------------------------------------------------------------------
+            /*
             if (_mouse2IsPressed && stateMachine.Input.JumpIsPressed && stateMachine._playerIsGrounded)
             {
                 ChangeAnimatorState("EscapeIdle", 0.15f);
@@ -111,6 +118,19 @@ namespace MasterController.FSM.PlayerFSM
                 ChangeAnimatorState("StartJump", 0.30f);
                 stateMachine.SwitchState(new JumpState(stateMachine));
                 return;
+            }*/
+            //---------------------------------------------------------------------------------------------------------------
+
+            if (stateMachine.Input.JumpIsPressed && !stateMachine._playerFall)
+            {
+                ChangeAnimatorState("StartJump", 0.30f);
+                stateMachine.SwitchState(new JumpState(stateMachine));
+            }
+
+            if (_mouse2IsPressed && stateMachine.Input.JumpIsPressed && !stateMachine._playerFall && stateMachine._playerIsGrounded)
+            {
+                ChangeAnimatorState("EscapeIdle", 0.15f);
+                stateMachine.SwitchState(new EscapeState(stateMachine));
             }
         }
 

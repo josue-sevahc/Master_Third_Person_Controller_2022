@@ -27,7 +27,7 @@ namespace MasterController.WeaponSystem
 
         //public Animator animator;
 
-        // Propriedades para armazenar a posição e rotação das mãos do personagem
+        // Propriedades para armazenar a posiï¿½ï¿½o e rotaï¿½ï¿½o das mï¿½os do personagem
         //public Vector3 leftHandPosition;
         //public Quaternion leftHandRotation;
         //public Vector3 rightHandPosition;
@@ -35,25 +35,25 @@ namespace MasterController.WeaponSystem
         //public Vector3 RightWeaponTarget;
         //public Quaternion RightWeaponTargetRot;
 
-        // Informações do projétil
+        // Informaï¿½ï¿½es do projï¿½til
         //public GameObject projectilePrefab;
         //public float projectileSpeed;
 
-        // Informações da arma
+        // Informaï¿½ï¿½es da arma
         //public GameObject weaponPrefab;
 
-        // Função para aplicar o IK Rigging usando as informações da arma
+        // Funï¿½ï¿½o para aplicar o IK Rigging usando as informaï¿½ï¿½es da arma
         public void UpdateIK(Animator animator)
         {
-            // Atualizar a posição da mão esquerda do personagem na Layer do Animator com IK Rigging
+            // Atualizar a posiï¿½ï¿½o da mï¿½o esquerda do personagem na Layer do Animator com IK Rigging
             //animator.SetIKPosition(AvatarIKGoal.LeftHand, leftHandPosition);
             //animator.SetIKRotation(AvatarIKGoal.LeftHand, leftHandRotation);
 
-            // Atualizar a posição da mão direita do personagem na Layer do Animator com IK Rigging
+            // Atualizar a posiï¿½ï¿½o da mï¿½o direita do personagem na Layer do Animator com IK Rigging
             //animator.SetIKPosition(AvatarIKGoal.RightHand, rightHandPosition);
             //animator.SetIKRotation(AvatarIKGoal.RightHand, rightHandRotation);
 
-            // Atualizar a posição do objeto guia  da arma do personagem na Layer do Animator com IK Rigging
+            // Atualizar a posiï¿½ï¿½o do objeto guia  da arma do personagem na Layer do Animator com IK Rigging
             //animator.SetIKPosition(AvatarIKGoal.RightHand, RightWeaponTarget);
             //animator.SetIKRotation(AvatarIKGoal.RightHand, RightWeaponTargetRot);
         }

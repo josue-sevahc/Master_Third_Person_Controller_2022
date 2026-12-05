@@ -51,6 +51,7 @@ namespace MasterController.FSM.PlayerFSM
             if (stateMachine._onSlope)
             {
                 stateMachine.SwitchState(new SlopeState(stateMachine));
+                return;
             }*/
             //---------------------------------------------------------------------------------------------------------------
             /*
@@ -62,6 +63,7 @@ namespace MasterController.FSM.PlayerFSM
             {
                 ChangeAnimatorState15("Slide_Start");
                 stateMachine.SwitchState(new SlideState(stateMachine));
+                return;
             }*/
             //---------------------------------------------------------------------------------------------------------------
 
